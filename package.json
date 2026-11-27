@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "gen:store": "node store-assets/source/generate.mjs",
-    "gen:qr": "node scripts/make-qr.mjs"
+    "gen:qr": "node scripts/make-qr.mjs",
+    "gen:marketing": "node marketing/generate.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

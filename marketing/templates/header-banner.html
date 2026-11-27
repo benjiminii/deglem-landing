@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* 5244x2950 universal asset; all copy stays inside Apple's safe rect (1921,660 1402x962) */
+  body { --dot: 64px; }
+  .copy {
+    position: absolute; z-index: 4;
+    left: 1700px; width: 1844px; top: 640px; height: 1000px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .brand { font-size: 92px; }
+  h1 { margin-top: 56px; font-size: 196px; }
+  .sub { margin-top: 48px; font-size: 64px; max-width: 1400px; }
+  .phone.left { --s: 2300px; left: 520px; top: 380px; transform: rotate(-9deg); }
+  .phone.right { --s: 2300px; left: 3680px; top: 320px; transform: rotate(8deg); }
+  .pill { font-size: 92px; }
+  .p1 { left: 3260px; top: 520px; }
+  .p2 { left: 3330px; top: 1520px; }
+  .p3 { left: 1250px; top: 1700px; }
+</style>
+</head>
+<body class="paper">
+  <div class="phone left"><img src="../../public/screenshots/dashboard.png" alt=""></div>
+  <div class="phone right"><img src="../../public/screenshots/macro.png" alt=""></div>
+  <div class="pill hot p1">680 ккал</div>
+  <div class="pill p2">Уураг 26.5г</div>
+  <div class="pill p3">1490 / 1850 ккал</div>
+
+  <div class="copy">
+    <div class="brand"><img src="../../public/logo/deglem-glyph-dark.png" alt=""><span>Deglem</span></div>
+    <h1>Зураг дар.<br><span class="accent">Илчлэгээ мэд.</span></h1>
+    <p class="sub">Хоолны ганц зургаас илчлэг, шим тэжээлийг хэдхэн секундэд.</p>
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).has("safe")) {
+      document.body.insertAdjacentHTML("beforeend", `
+        <div class="safe" style="left:1921px;top:660px;width:1402px;height:962px;color:#e11d48"><span>Apple safe area</span></div>
+        <div class="safe" style="left:1135px;top:0;width:2959px;height:1910px;color:#2563eb"><span>iPhone product page (measured)</span></div>
+        <div class="safe" style="left:410px;top:0;width:4425px;height:2950px;color:#16a34a"><span>Search result 3:2</span></div>`);
+    }
+  </script>
+</body>
+</html>

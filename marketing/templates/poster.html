@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Sized in vw so one layout serves feed 4:5, story 9:16 and A4 */
+  body { --dot: 2vw; }
+  header { position: absolute; z-index: 4; left: 8vw; right: 8vw; top: 8vw; }
+  .brand { font-size: 4.4vw; }
+  h1 { margin-top: 5vw; font-size: 12.5vw; }
+  .sub { margin-top: 3.4vw; font-size: 3.9vw; max-width: 74vw; }
+  .stage { position: absolute; left: 0; right: 0; bottom: 0; top: var(--stage-top); }
+  .phone.back { --s: var(--ph); left: 9vw; top: 6vw; transform: rotate(-8deg); }
+  .phone.front { --s: var(--ph); right: 9vw; top: 0; transform: rotate(6deg); z-index: 2; }
+  .pill { font-size: 4.2vw; }
+  .p1 { right: 30vw; top: 9vw; }
+  .p2 { right: 5vw; top: calc(var(--ph) * 0.42); }
+  .p3 { left: 5vw; top: calc(var(--ph) * 0.5); }
+  .fade {
+    position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--fade, 0);
+    background: linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, #faf9f6 45%);
+  }
+  .cta {
+    position: absolute; z-index: 6; left: 8vw; right: 8vw; bottom: var(--cta-bottom);
+    display: none; align-items: center; justify-content: space-between;
+    padding: 3.2vw 4vw; border-radius: 4vw;
+    background: var(--charcoal); color: #fff;
+  }
+  .cta b { font-size: 4.6vw; font-weight: 700; }
+  .cta span { font-size: 3.4vw; opacity: 0.75; }
+
+  body.feed { --stage-top: 64vw; --ph: 100vw; }
+  body.story { --stage-top: 84vw; --ph: 118vw; --cta-bottom: 24vw; --fade: 62vw; }
+  body.story header { top: 20vw; }
+  body.story .cta { display: flex; }
+  body.a4 { --stage-top: 66vw; --ph: 104vw; --cta-bottom: 8vw; --fade: 44vw; }
+  body.a4 .cta { display: flex; }
+</style>
+</head>
+<body class="paper">
+  <header>
+    <div class="brand"><img src="../../public/logo/deglem-glyph-dark.png" alt=""><span>Deglem</span></div>
+    <h1>Зураг дар.<br><span class="accent">Илчлэгээ мэд.</span></h1>
+    <p class="sub">Хоолны ганц зургаас илчлэг, шим тэжээлийг хэдхэн секундэд.</p>
+  </header>
+  <div class="stage">
+    <div class="phone back"><img src="../../public/screenshots/dashboard.png" alt=""></div>
+    <div class="phone front"><img src="../../public/screenshots/macro.png" alt=""></div>
+    <div class="pill hot p1">680 ккал</div>
+    <div class="pill p2">Уураг 26.5г</div>
+    <div class="pill dark p3">Эрүүл: 5/10</div>
+  </div>
+  <div class="fade"></div>
+  <div class="cta"><b>Deglem татаарай</b><span>App Store · Google Play</span></div>
+  <script>
+    document.body.classList.add(new URLSearchParams(location.search).get("layout") || "feed");
+  </script>
+</body>
+</html>

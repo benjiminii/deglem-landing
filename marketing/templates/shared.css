@@ -1,0 +1,72 @@
+@import url("../../node_modules/@fontsource/roboto/400.css");
+@import url("../../node_modules/@fontsource/roboto/500.css");
+@import url("../../node_modules/@fontsource/roboto/700.css");
+@import url("../../node_modules/@fontsource/roboto/900.css");
+
+:root {
+  --cream: #fefefe;
+  --off-white: #faf9f6;
+  --charcoal: #1c1c1c;
+  --muted: #5f5f5d;
+  --border: #e9e9e6;
+  --green: #22c55e;
+  --orange: #f2542d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--charcoal);
+  background: var(--cream);
+  position: relative;
+}
+body.paper {
+  background:
+    radial-gradient(circle at 1px 1px, #e4e3df 1.4px, transparent 0) 0 0 / var(--dot, 40px) var(--dot, 40px),
+    radial-gradient(ellipse at 60% 45%, #fff3ec 0%, transparent 60%),
+    linear-gradient(180deg, var(--cream) 0%, var(--off-white) 100%);
+}
+body.transparent { background: transparent; }
+
+/* --s sets phone height; everything inside scales from it */
+.phone {
+  position: absolute;
+  height: var(--s);
+  aspect-ratio: 750 / 1630;
+  box-sizing: content-box;
+  padding: calc(var(--s) * 0.016);
+  background: #111;
+  border-radius: calc(var(--s) * 0.075);
+  box-shadow:
+    inset 0 0 0 calc(var(--s) * 0.0025) #3a3a3a,
+    0 calc(var(--s) * 0.03) calc(var(--s) * 0.07) rgba(0, 0, 0, 0.16),
+    0 calc(var(--s) * 0.006) calc(var(--s) * 0.015) rgba(0, 0, 0, 0.12);
+}
+.phone img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: top;
+  border-radius: calc(var(--s) * 0.062);
+}
+.phone.flat { box-shadow: inset 0 0 0 calc(var(--s) * 0.0025) #3a3a3a; }
+
+.brand { display: flex; align-items: center; gap: 0.35em; font-weight: 700; letter-spacing: -0.01em; }
+.brand img { height: 1.15em; width: auto; }
+
+h1 { font-weight: 900; letter-spacing: -0.035em; line-height: 1.02; }
+.accent { color: var(--green); }
+.sub { color: var(--muted); line-height: 1.4; }
+
+.pill {
+  position: absolute; z-index: 5;
+  font-weight: 700; white-space: nowrap;
+  padding: 0.42em 0.9em; border-radius: 999px;
+  background: #fff; color: var(--charcoal);
+  box-shadow: 0 0.25em 0.9em rgba(0, 0, 0, 0.12);
+}
+.pill.hot { background: var(--orange); color: #fff; }
+.pill.dark { background: var(--charcoal); color: #fff; }
+
+/* Debug overlay: ?safe=1 draws App Store safe areas */
+.safe { position: absolute; z-index: 99; border: 6px dashed; pointer-events: none; }
+.safe span { position: absolute; top: 6px; left: 12px; font: 700 48px Roboto; }
