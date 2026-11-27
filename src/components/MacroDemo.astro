@@ -9,9 +9,9 @@ const t = useTranslations(lang);
 
 // Demo numbers for the showcase meal. `w` is the bar fill width (visual only).
 const macros = [
-  { label: t('demo.protein'), grams: 26.5, w: '32%', color: 'bg-flame' },
-  { label: t('demo.carbs'), grams: 78, w: '90%', color: 'bg-charcoal' },
-  { label: t('demo.fat'), grams: 28.5, w: '34%', color: 'bg-muted' },
+  { label: t('demo.protein'), grams: 39, w: '46%', color: 'bg-flame' },
+  { label: t('demo.carbs'), grams: 75, w: '88%', color: 'bg-charcoal' },
+  { label: t('demo.fat'), grams: 33, w: '39%', color: 'bg-muted' },
 ];
 ---
 
@@ -25,7 +25,7 @@ const macros = [
     <!-- The analyzed meal, in the app. -->
     <div class="flex items-center justify-center py-4">
       <PhoneMockup
-        screenshot="/screenshots/macro.png"
+        screenshot="/screenshots/meal.jpg"
         alt="Meal being analyzed by Deglem"
         class="w-56 sm:w-64"
       />
@@ -37,8 +37,8 @@ const macros = [
         <div class="flex items-baseline gap-2">
           <span
             class="text-5xl font-bold text-flame sm:text-6xl"
-            data-count="680"
-            aria-label="680">0</span>
+            data-count="740"
+            aria-label="740">0</span>
           <span class="text-lg font-medium text-muted">kcal</span>
         </div>
         <p class="mt-1 text-sm font-medium uppercase tracking-wide text-muted">{t('demo.calories')}</p>

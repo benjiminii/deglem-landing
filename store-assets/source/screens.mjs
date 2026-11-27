@@ -2,7 +2,7 @@ export const screens = [
   {
     id: "01-snap",
     hero: true,
-    screenshot: "macro.png",
+    screenshot: "meal.jpg",
     tilt: 4,
     anchor: "right",
     headline: 'Зургийн ав<br><span class="accent">Илчлэгээ мэд</span>',
@@ -11,7 +11,7 @@ export const screens = [
   {
     id: "02-macros",
     hero: false,
-    screenshot: "macro.png",
+    screenshot: "meal.jpg",
     tilt: -4,
     anchor: "right",
     headline: 'Хялбар <span class="accent">бүртгэл</span>',
