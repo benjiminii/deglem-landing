@@ -1,0 +1,21 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import Reveal from './Reveal.astro';
+import PhoneMockup from './PhoneMockup.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="mx-auto max-w-5xl px-5 py-16 sm:py-20">
+  <Reveal class="grid items-center gap-10 rounded-3xl border border-cream-border bg-cream p-6 sm:grid-cols-2 sm:p-10">
+    <div class="text-center sm:text-left">
+      <h2 class="text-3xl font-bold text-charcoal sm:text-4xl">{t('widgets.heading')}</h2>
+      <p class="mt-4 text-muted">{t('widgets.sub')}</p>
+    </div>
+    <div class="flex justify-center">
+      <PhoneMockup screenshot="/screenshots/widgets.jpg" alt={t('widgets.alt')} class="w-56 sm:w-64" rotate={4} />
+    </div>
+  </Reveal>
+</section>

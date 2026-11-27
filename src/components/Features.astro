@@ -9,6 +9,9 @@ const t = useTranslations(lang);
 const features = [
   { icon: '📷', title: t('features.snap.title'), desc: t('features.snap.desc') },
   { icon: '✏️', title: t('features.edit.title'), desc: t('features.edit.desc') },
+  { icon: '🔍', title: t('features.search.title'), desc: t('features.search.desc') },
+  { icon: '💧', title: t('features.water.title'), desc: t('features.water.desc') },
+  { icon: '📱', title: t('features.widgets.title'), desc: t('features.widgets.desc') },
   { icon: '📈', title: t('features.track.title'), desc: t('features.track.desc') },
 ];
 ---
@@ -17,7 +20,7 @@ const features = [
   <h2 data-reveal class="text-center text-3xl font-bold text-charcoal sm:text-4xl">{t('features.heading')}</h2>
   <div class="mt-10 grid gap-5 sm:grid-cols-3">
     {features.map((f, i) => (
-      <div data-reveal style={`--reveal-delay:${i * 120}ms`}>
+      <div data-reveal style={`--reveal-delay:${(i % 3) * 120}ms`}>
         <FeatureCard icon={f.icon} title={f.title} desc={f.desc} />
       </div>
     ))}
