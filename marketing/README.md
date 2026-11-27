@@ -1,11 +1,49 @@
 # Marketing assets
 
-HTML templates rendered to PNG by Playwright (uses your installed Google Chrome).
+HTML templates rendered to PNG by Playwright (uses your installed Google Chrome). Each app version has its own folder of source screenshots and copy, so old campaigns stay reproducible.
+
+```
+marketing/
+  templates/            layouts shared by every version (banner, poster, mockup)
+  versions/<x.y.z>/
+    screens/            dashboard.png, meal.png, progress.png, profile.png   (committed)
+    copy.json           headline, subhead, CTA, pill numbers                 (committed)
+    out/                rendered images                                      (gitignored)
+```
 
 ```bash
-pnpm gen:marketing            # render everything into marketing/out/
-pnpm gen:marketing posters    # only targets whose path contains "posters"
+pnpm gen:marketing                  # newest version that has all four screens
+pnpm gen:marketing 1.1.0            # a specific version
+pnpm gen:marketing 1.1.0 posters    # only targets whose path contains "posters"
 ```
+
+## New version
+
+1. `mkdir -p marketing/versions/<x.y.z>/screens` and copy the previous `copy.json` in.
+2. Take the screenshots below and drop them into `screens/` with those exact names.
+3. Update the pill numbers in `copy.json` so they match what the screenshots show.
+4. `pnpm gen:marketing <x.y.z>`, check `out/`, commit `screens/` + `copy.json`.
+
+## Shot list
+
+Take them on a real iPhone (portrait, Mongolian UI, full battery + Wi-Fi so the status bar looks clean), from a demo account with good-looking data:
+
+| File | Screen | Make it look good |
+|------|--------|-------------------|
+| `dashboard.png` | Home tab | 3–4 meals logged, ring ~80% full, green days in the week strip |
+| `meal.png` | A meal page (`log/[id]`) | Appetizing photo (tsuivan, buuz, khuushuur), Жин / Тос / Уураг rows visible |
+| `progress.png` | Progress tab | Weight journey trending toward the goal |
+| `profile.png` | Profile tab | Realistic name and goal |
+
+Demo data: use a separate demo account on the **dev** backend and fill the charts with the app repo's seed (`ALLOW_DEV_SEED=true` in dev Convex env):
+
+```bash
+npx convex run devSeed:seedChartData '{"clerkId":"<demo clerk id>","confirm":"seed-dev-chart-data","days":90}'
+```
+
+Then log the photo meals for today with the real camera flow.
+
+## Outputs
 
 | Output | Size | Use |
 |--------|------|-----|
@@ -16,11 +54,7 @@ pnpm gen:marketing posters    # only targets whose path contains "posters"
 | `posters/print-a4-2480x3508.png` | A4 @ 300dpi | Print |
 | `mockups/*-transparent.png` | transparent | Phone renders to drop into Canva / Figma |
 
-## Changing things
-
-- **Screens**: replace files in `public/screenshots/` (portrait iPhone screenshots, 750x1630 or larger at the same ratio). Larger screenshots sharpen print output.
-- **Copy**: edit the `<h1>` / `.sub` text in `templates/poster.html` or `templates/header-banner.html`.
-- **New size**: add an entry to `TARGETS` in `generate.mjs`.
+Add a size or layout by adding an entry to `TARGETS` in `generate.mjs` or a new file in `templates/`.
 
 ## App Store header crop
 

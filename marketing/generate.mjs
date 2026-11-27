@@ -1,12 +1,13 @@
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(DIR, "out");
-const SCREENS = ["dashboard", "macro", "progress", "profile"];
+const VERSIONS = path.join(DIR, "versions");
+const SCREENS = ["dashboard", "meal", "progress", "profile"];
 
 // noAlpha: App Store rejects PNGs with an alpha channel
 const TARGETS = [
@@ -15,18 +16,39 @@ const TARGETS = [
   { file: "posters/feed-4x5-2160x2700.png", tpl: "poster", w: 2160, h: 2700, query: "layout=feed" },
   { file: "posters/story-9x16-2160x3840.png", tpl: "poster", w: 2160, h: 3840, query: "layout=story" },
   { file: "posters/print-a4-2480x3508.png", tpl: "poster", w: 2480, h: 3508, query: "layout=a4" },
-  { file: "mockups/duo-transparent.png", tpl: "mockup", w: 2400, h: 2600, query: "duo=dashboard,macro", transparent: true },
+  { file: "mockups/duo-transparent.png", tpl: "mockup", w: 2400, h: 2600, query: "duo=dashboard,meal", transparent: true },
   ...SCREENS.map((s) => ({
     file: `mockups/phone-${s}-transparent.png`, tpl: "mockup", w: 1300, h: 2600, query: `screen=${s}`, transparent: true,
   })),
 ];
 
-const only = process.argv[2];
+const byVersion = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+const versions = readdirSync(VERSIONS).filter((v) => /^\d+\.\d+\.\d+$/.test(v)).sort(byVersion);
+const ready = (v) => SCREENS.every((s) => existsSync(path.join(VERSIONS, v, "screens", `${s}.png`)));
+
+// usage: node marketing/generate.mjs [version] [filter]
+let [version, only] = process.argv.slice(2);
+if (version && !versions.includes(version)) [version, only] = [undefined, version];
+version ??= versions.filter(ready).at(-1);
+
+const root = path.join(VERSIONS, version ?? "");
+const missing = SCREENS.filter((s) => !existsSync(path.join(root, "screens", `${s}.png`)));
+if (!version || missing.length) {
+  console.error(`versions/${version ?? "?"}/screens is missing: ${missing.join(", ") || SCREENS.join(", ")}`);
+  process.exit(1);
+}
+
+const marketing = {
+  screens: pathToFileURL(path.join(root, "screens")).href,
+  copy: JSON.parse(readFileSync(path.join(root, "copy.json"), "utf8")),
+};
+
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({ deviceScaleFactor: 1 });
+await page.addInitScript((m) => { window.MARKETING = m; }, marketing);
 
 for (const t of TARGETS.filter((t) => !only || t.file.includes(only))) {
-  const out = path.join(OUT, t.file);
+  const out = path.join(root, "out", t.file);
   await mkdir(path.dirname(out), { recursive: true });
   await page.setViewportSize({ width: t.w, height: t.h });
   const url = "file://" + path.join(DIR, "templates", `${t.tpl}.html`) + (t.query ? `?${t.query}` : "");

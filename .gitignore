@@ -30,4 +30,4 @@ pnpm-debug.log*
 
 store-assets/source/.tmp.html
 
-marketing/out/
+marketing/versions/*/out/

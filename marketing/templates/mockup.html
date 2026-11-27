@@ -17,7 +17,7 @@
 <body class="transparent">
   <script>
     const q = new URLSearchParams(location.search);
-    const phone = (s) => `<div class="phone"><img src="../../public/screenshots/${s}.png" alt=""></div>`;
+    const phone = (s) => `<div class="phone"><img src="${window.MARKETING.screens}/${s}.png" alt=""></div>`;
     document.body.innerHTML = q.has("duo")
       ? `<div class="duo">${q.get("duo").split(",").map(phone).join("")}</div>`
       : phone(q.get("screen") || "dashboard").replace('class="phone"', 'class="phone single"');

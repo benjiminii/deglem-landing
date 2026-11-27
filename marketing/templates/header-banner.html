@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="shared.css">
+<script src="shared.js"></script>
 <style>
   /* 5244x2950 universal asset; all copy stays inside Apple's safe rect (1921,660 1402x962) */
   body { --dot: 64px; }
@@ -24,16 +25,16 @@
 </style>
 </head>
 <body class="paper">
-  <div class="phone left"><img src="../../public/screenshots/dashboard.png" alt=""></div>
-  <div class="phone right"><img src="../../public/screenshots/macro.png" alt=""></div>
-  <div class="pill hot p1">680 ккал</div>
-  <div class="pill p2">Уураг 26.5г</div>
-  <div class="pill p3">1490 / 1850 ккал</div>
+  <div class="phone left"><img data-screen="dashboard" alt=""></div>
+  <div class="phone right"><img data-screen="meal" alt=""></div>
+  <div class="pill hot p1" data-copy="pillKcal"></div>
+  <div class="pill p2" data-copy="pillProtein"></div>
+  <div class="pill p3" data-copy="pillDay"></div>
 
   <div class="copy">
     <div class="brand"><img src="../../public/logo/deglem-glyph-dark.png" alt=""><span>Deglem</span></div>
-    <h1>Зураг дар.<br><span class="accent">Илчлэгээ мэд.</span></h1>
-    <p class="sub">Хоолны ганц зургаас илчлэг, шим тэжээлийг хэдхэн секундэд.</p>
+    <h1 data-copy="headline"></h1>
+    <p class="sub" data-copy="sub"></p>
   </div>
 
   <script>

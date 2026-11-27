@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="shared.css">
+<script src="shared.js"></script>
 <style>
   /* Sized in vw so one layout serves feed 4:5, story 9:16 and A4 */
   body { --dot: 2vw; }
@@ -41,18 +42,18 @@
 <body class="paper">
   <header>
     <div class="brand"><img src="../../public/logo/deglem-glyph-dark.png" alt=""><span>Deglem</span></div>
-    <h1>Зураг дар.<br><span class="accent">Илчлэгээ мэд.</span></h1>
-    <p class="sub">Хоолны ганц зургаас илчлэг, шим тэжээлийг хэдхэн секундэд.</p>
+    <h1 data-copy="headline"></h1>
+    <p class="sub" data-copy="sub"></p>
   </header>
   <div class="stage">
-    <div class="phone back"><img src="../../public/screenshots/dashboard.png" alt=""></div>
-    <div class="phone front"><img src="../../public/screenshots/macro.png" alt=""></div>
-    <div class="pill hot p1">680 ккал</div>
-    <div class="pill p2">Уураг 26.5г</div>
-    <div class="pill dark p3">Эрүүл: 5/10</div>
+    <div class="phone back"><img data-screen="dashboard" alt=""></div>
+    <div class="phone front"><img data-screen="meal" alt=""></div>
+    <div class="pill hot p1" data-copy="pillKcal"></div>
+    <div class="pill p2" data-copy="pillProtein"></div>
+    <div class="pill dark p3" data-copy="pillHealth"></div>
   </div>
   <div class="fade"></div>
-  <div class="cta"><b>Deglem татаарай</b><span>App Store · Google Play</span></div>
+  <div class="cta"><b data-copy="cta"></b><span data-copy="stores"></span></div>
   <script>
     document.body.classList.add(new URLSearchParams(location.search).get("layout") || "feed");
   </script>
